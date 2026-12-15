@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>나구모 요이치</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #BACEE0; overflow: hidden; }
+  #app { display: flex; flex-direction: column; width: 100%; height: 100%; max-width: 520px; margin: 0 auto; background: #BACEE0; position: relative; }
+
+  /* Header */
+  .header { height: 54px; background: rgba(186, 206, 224, 0.96); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid rgba(0,0,0,0.06); z-index: 10; }
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .header-title { font-size: 16px; font-weight: 700; color: #191919; display: flex; align-items: center; gap: 6px; }
+  .dday-badge { font-size: 11px; font-weight: 600; color: #3B1E1E; background: rgba(254, 229, 0, 0.85); padding: 2px 7px; border-radius: 10px; }
+  .typing-indicator { font-size: 11px; color: #4A5A6A; margin-top: 1px; height: 14px; }
+  .icon-btn { background: none; border: none; font-size: 20px; color: #191919; padding: 6px; cursor: pointer; }
+
+  /* Chat list */
+  .chat-body { flex: 1; overflow-y: auto; padding: 12px 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .date-divider { align-self: center; background: rgba(0,0,0,0.16); color: #fff; font-size: 11px; padding: 4px 12px; border-radius: 12px; margin: 8px 0; }
+
+  .msg-row { display: flex; align-items: flex-start; gap: 8px; max-width: 100%; }
+  .msg-row.me { flex-direction: row-reverse; }
+  .avatar { width: 38px; height: 38px; border-radius: 14px; background: #1e1e1e; overflow: hidden; flex-shrink: 0; cursor: pointer; border: 1px solid rgba(0,0,0,0.1); }
+  .avatar img, .avatar svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar-spacer { width: 38px; flex-shrink: 0; }
+
+  .msg-col { display: flex; flex-direction: column; max-width: 74%; }
+  .msg-row.me .msg-col { align-items: flex-end; }
+  .sender-name { font-size: 11px; color: #333; margin-bottom: 3px; margin-left: 2px; }
+
+  .bubble-line { display: flex; align-items: flex-end; gap: 5px; }
+  .msg-row.me .bubble-line { flex-direction: row-reverse; }
+
+  .bubble { padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.45; color: #191919; word-break: break-word; white-space: pre-wrap; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.05); }
+  .msg-row.bot .bubble { background: #FFFFFF; border-top-left-radius: 4px; }
+  .msg-row.me .bubble { background: #FEE500; border-top-right-radius: 4px; }
+  .bubble img.chat-photo { max-width: 200px; max-height: 240px; border-radius: 10px; display: block; cursor: pointer; }
+
+  .meta { display: flex; flex-direction: column; font-size: 10px; color: #4A5A6A; line-height: 1.2; flex-shrink: 0; }
+  .msg-row.me .meta { align-items: flex-end; }
+  .unread-one { color: #FEE500; font-weight: 800; text-shadow: 0 0 1px rgba(0,0,0,0.35); }
+
+  /* Input bar */
+  .input-area { background: #FFFFFF; padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(0,0,0,0.08); }
+  .plus-btn, .photo-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: #F2F3F5; color: #444; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+  .text-input { flex: 1; background: #F5F6F8; border: 1px solid #E5E7EB; border-radius: 18px; padding: 8px 14px; font-size: 14px; outline: none; max-height: 90px; }
+  .send-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: #FEE500; color: #191919; font-weight: 700; font-size: 14px; cursor: pointer; flex-shrink: 0; }
+
+  /* Plus Menu */
+  .plus-tray { background: #F8F9FA; border-top: 1px solid #E5E7EB; padding: 14px; display: none; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .plus-tray.open { display: grid; }
+  .tray-item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #333; cursor: pointer; background: none; border: none; }
+  .tray-circle { width: 46px; height: 46px; border-radius: 16px; background: #fff; border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+  /* Drawer / Modals */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 50; justify-content: flex-end; }
+  .overlay.open { display: flex; }
+  .drawer { width: 84%; max-width: 340px; height: 100%; background: #fff; padding: 18px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+  .card { background: #F8F9FA; border-radius: 12px; padding: 12px; border: 1px solid #ECEEF0; }
+  .card h4 { margin: 0 0 8px; font-size: 13px; color: #191919; }
+  .btn-full { width: 100%; padding: 10px; border-radius: 10px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+  .btn-yellow { background: #FEE500; color: #191919; }
+  .btn-dark { background: #222; color: #fff; }
+  .btn-outline { background: #fff; color: #222; border: 1px solid #D1D5DB; }
+
+  .memory-item { font-size: 12px; background: #fff; padding: 8px 10px; border-radius: 8px; border: 1px solid #E5E7EB; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .modal-center { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px; }
+  .modal-center.open { display: flex; }
+  .profile-card { width: 100%; max-width: 320px; background: #26292E; color: #fff; border-radius: 20px; padding: 28px 20px 22px; text-align: center; }
+  .profile-big { width: 88px; height: 88px; border-radius: 32px; margin: 0 auto 12px; overflow: hidden; background: #111; border: 2px solid rgba(255,255,255,0.2); }
+  .profile-big img, .profile-big svg { width: 100%; height: 100%; object-fit: cover; }
+
+  .lock-screen { position: fixed; inset: 0; background: #FEE500; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .lock-screen.open { display: flex; }
+  .pin-dots { display: flex; gap: 12px; }
+  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #3B1E1E; }
+  .pin-dot.filled { background: #3B1E1E; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 68px); gap: 12px; }
+  .key-btn { height: 54px; border-radius: 14px; border: none; background: rgba(255,255,255,0.75); font-size: 20px; font-weight: 700; color: #191919; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <div class="header-left">
+      <div class="avatar" onclick="openProfile()" id="headerAvatar"></div>
+      <div>
+        <div class="header-title">
+          <span>나구모 요이치</span>
+          <span class="dday-badge" id="ddayBadge">♡ D+1</span>
+        </div>
+        <div class="typing-indicator" id="typingIndicator"></div>
+      </div>
+    </div>
+    <button class="icon-btn" onclick="toggleDrawer(true)">≡</button>
+  </div>
+
+  <div class="chat-body" id="chatBody"></div>
+
+  <div class="plus-tray" id="plusTray">
+    <button class="tray-item" onclick="document.getElementById('photoInput').click()">
+      <div class="tray-circle">🖼️</div><span>앨범</span>
+    </button>
+    <button class="tray-item" onclick="document.getElementById('cameraInput').click()">
+      <div class="tray-circle">📷</div><span>카메라</span>
+    </button>
+    <button class="tray-item" onclick="triggerNativeTestAlarm()">
+      <div class="tray-circle">🔔</div><span>5초 뒤 알림</span>
+    </button>
+    <button class="tray-item" onclick="toggleDrawer(true)">
+      <div class="tray-circle">💾</div><span>백업·설정</span>
+    </button>
+  </div>
+
+  <div class="input-area">
+    <button class="plus-btn" onclick="togglePlusTray()">+</button>
+    <button class="photo-btn" onclick="document.getElementById('photoInput').click()">🖼️</button>
+    <input type="text" class="text-input" id="msgInput" placeholder="메시지 입력" onkeydown="if(event.key==='Enter') sendMessage()" />
+    <button class="send-btn" onclick="sendMessage()">↑</button>
+  </div>
+
+  <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)" />
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(event)" />
+  <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="handleAvatarChange(event)" />
+  <input type="file" id="restoreInput" accept=".nagumo,.json" style="display:none" onchange="handleRestoreFile(event)" />
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-center" id="profileModal" onclick="if(event.target===this) closeProfile()">
+  <div class="profile-card">
+    <div class="profile-big" id="profileBigAvatar"></div>
+    <div style="font-size:18px;font-weight:700;">나구모 요이치</div>
+    <div id="statusMsg" onclick="cycleStatus()" style="font-size:13px;color:#CBD5E1;margin-top:6px;cursor:pointer;">포키 사러 갈 사람~ 🍫</div>
+    <div id="profileDday" style="font-size:12px;color:#FEE500;margin-top:10px;">♡ D+1</div>
+    <button class="btn-full btn-yellow" style="margin-top:18px;" onclick="document.getElementById('avatarInput').click()">프로필 사진 변경</button>
+    <button class="btn-full btn-outline" style="background:transparent;color:#fff;border-color:#555;" onclick="closeProfile()">닫기</button>
+  </div>
+</div>
+
+<!-- Side Drawer -->
+<div class="overlay" id="drawerOverlay" onclick="if(event.target===this) toggleDrawer(false)">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:16px;">채팅방 서랍</strong>
+      <button class="icon-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:700;color:#191919;" id="drawerDday">♡ D+1 (2026.12.15~)</div>
+      <div style="font-size:12px;color:#555;margin-top:4px;" id="drawerProfileInfo">강선진 · 1993.07.09 / 08.26</div>
+    </div>
+
+    <div class="card">
+      <h4>🔒 로컬 보안 및 기기 변경 백업</h4>
+      <div style="font-size:11px;color:#555;line-height:1.4;">모든 대화와 사진은 선진님 휴대폰 내부에만 저장됩니다.</div>
+      <button class="btn-full btn-dark" onclick="setupPinLock()" id="pinToggleBtn">4자리 앱 잠금 설정</button>
+      <button class="btn-full btn-yellow" onclick="exportBackup()">전체 백업 파일 저장 (.nagumo)</button>
+      <button class="btn-full btn-outline" onclick="document.getElementById('restoreInput').click()">새 폰에서 백업 불러오기</button>
+    </div>
+
+    <div class="card">
+      <h4>🧠 나구모의 기억 노트</h4>
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="newMemoryInput" placeholder="예: 다음 주 면접 있음" style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #D1D5DB;font-size:12px;" />
+        <button onclick="addManualMemory()" style="padding:0 12px;border-radius:8px;border:none;background:#FEE500;font-weight:700;font-size:12px;">추가</button>
+      </div>
+      <div id="memoryList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Lock Screen -->
+<div class="lock-screen" id="lockScreen">
+  <div style="font-size:18px;font-weight:700;color:#3B1E1E;">암호 입력</div>
+  <div class="pin-dots" id="pinDots">
+    <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+  </div>
+  <div class="keypad" id="keypad"></div>
+</div>
+
+<script>
+const DEFAULT_SVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#f8f8f8"/><path d="M22 45 C20 20, 80 20, 78 45 C82 55, 76 75, 50 82 C24 75, 18 55, 22 45 Z" fill="#181818"/><circle cx="38" cy="54" r="5" fill="#181818"/><circle cx="62" cy="54" r="5" fill="#181818"/><path d="M46 68 Q50 71 54 68" stroke="#181818" stroke-width="2.5" fill="none"/><line x1="52" y1="69" x2="72" y2="76" stroke="#181818" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+const STATUS_LIST = [
+  "포키 사러 갈 사람~ 🍫",
+  "졸리다 💤",
+  "비밀~",
+  "주사위 굴리는 중 🎲",
+  "달달한 거 땡긴다"
+];
+
+let state = {
+  avatar: "",
+  statusIndex: 0,
+  pin: "",
+  messages: [],
+  memories: [
+    "강선진(여성, 8월 26일생, 2004년생)",
+    "2026년 12월 15일부터 연애 시작"
+  ]
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem("nagumo_android_state_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = { ...state, ...parsed };
+    }
+  } catch (e) {}
+
+  if (!state.messages || state.messages.length === 0) {
+    state.messages = [{
+      id: Date.now(),
+      sender: "bot",
+      text: "헤에~ 선진아, 이제 진짜 앱으로 들어왔네? 앞으로 내가 먼저 톡 자주 보낼게~",
+      time: formatTime(new Date()),
+      unread: false
+    }];
+    saveState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem("nagumo_android_state_v1", JSON.stringify(state));
+  } catch (e) {}
+}
+
+function calcDday() {
+  const start = new Date(2026, 11, 15);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.floor((today - start) / (1000 * 60 * 60 * 24)) + 1;
+  return diff >= 1 ? `♡ D+${diff}` : `♡ D${diff - 1}`;
+}
+
+function getCurrentAges() {
+  const year = new Date().getFullYear();
+  return { seonjin: year - 2004 + 1, nagumo: year - 1993 + 1 };
+}
+
+function formatTime(d) {
+  let h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2, "0");
+  const ampm = h >= 12 ? "오후" : "오전";
+  h = h % 12 || 12;
+  return `${ampm} ${h}:${m}`;
+}
+
+function renderAvatars() {
+  const html = state.avatar ? `<img src="${state.avatar}" />` : DEFAULT_SVG;
+  document.getElementById("headerAvatar").innerHTML = html;
+  document.getElementById("profileBigAvatar").innerHTML = html;
+}
+
+function renderUI() {
+  renderAvatars();
+  const dday = calcDday();
+  const ages = getCurrentAges();
+  document.getElementById("ddayBadge").textContent = dday;
+  document.getElementById("profileDday").textContent = dday;
+  document.getElementById("drawerDday").textContent = `${dday} (2026.12.15~)`;
+  document.getElementById("drawerProfileInfo").textContent = `강선진(${ages.seonjin}세, 8/26) · 나구모(${ages.nagumo}세, 7/9)`;
+  document.getElementById("statusMsg").textContent = STATUS_LIST[state.statusIndex % STATUS_LIST.length];
+  document.getElementById("pinToggleBtn").textContent = state.pin ? "4자리 앱 잠금 해제하기" : "4자리 앱 잠금 설정";
+
+  const body = document.getElementById("chatBody");
+  body.innerHTML = `<div class="date-divider">${new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" })}</div>`;
+
+  state.messages.forEach((msg, idx) => {
+    const prev = state.messages[idx - 1];
+    const next = state.messages[idx + 1];
+    const isFirstInGroup = !prev || prev.sender !== msg.sender || prev.time !== msg.time;
+    const isLastInGroup = !next || next.sender !== msg.sender || next.time !== msg.time;
+
+    const row = document.createElement("div");
+    row.className = `msg-row ${msg.sender}`;
+
+    if (msg.sender === "bot") {
+      if (isFirstInGroup) {
+        const av = document.createElement("div");
+        av.className = "avatar";
+        av.onclick = openProfile;
+        av.innerHTML = state.avatar ? `<img src="${state.avatar}" />` : DEFAULT_SVG;
+        row.appendChild(av);
+      } else {
+        const sp = document.createElement("div");
+        sp.className = "avatar-spacer";
+        row.appendChild(sp);
+      }
+    }
+
+    const col = document.createElement("div");
+    col.className = "msg-col";
+
+    if (msg.sender === "bot" && isFirstInGroup) {
+      const name = document.createElement("div");
+      name.className = "sender-name";
+      name.textContent = "나구모 요이치";
+      col.appendChild(name);
+    }
+
+    const line = document.createElement("div");
+    line.className = "bubble-line";
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    if (msg.image) {
+      const img = document.createElement("img");
+      img.src = msg.image;
+      img.className = "chat-photo";
+      bubble.appendChild(img);
+    }
+    if (msg.text) {
+      const span = document.createElement("span");
+      span.textContent = msg.text;
+      bubble.appendChild(span);
+    }
+    line.appendChild(bubble);
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    if (msg.sender === "me" && msg.unread) {
+      const one = document.createElement("span");
+      one.className = "unread-one";
+      one.textContent = "1";
+      meta.appendChild(one);
+    }
+    if (isLastInGroup) {
+      const tm = document.createElement("span");
+      tm.textContent = msg.time;
+      meta.appendChild(tm);
+    }
+    line.appendChild(meta);
+    col.appendChild(line);
+    row.appendChild(col);
+    body.appendChild(row);
+  });
+
+  body.scrollTop = body.scrollHeight;
+  renderMemories();
+}
+
+function renderMemories() {
+  const list = document.getElementById("memoryList");
+  list.innerHTML = "";
+  state.memories.forEach((mem, i) => {
+    const div = document.createElement("div");
+    div.className = "memory-item";
+    div.innerHTML = `<span>${mem}</span><button onclick="deleteMemory(${i})" style="border:none;background:none;color:#999;">✕</button>`;
+    list.appendChild(div);
+  });
+}
+
+function addManualMemory() {
+  const input = document.getElementById("newMemoryInput");
+  const val = input.value.trim();
+  if (!val) return;
+  state.memories.unshift(val);
+  input.value = "";
+  saveState();
+  renderMemories();
+}
+
+function deleteMemory(idx) {
+  state.memories.splice(idx, 1);
+  saveState();
+  renderMemories();
+}
+
+function sendMessage() {
+  const input = document.getElementById("msgInput");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+
+  extractMemory(text);
+  state.messages.push({
+    id: Date.now(),
+    sender: "me",
+    text,
+    time: formatTime(new Date()),
+    unread: true
+  });
+  saveState();
+  renderUI();
+  scheduleNagumoReply(text, false);
+}
+
+function extractMemory(text) {
+  const keywords = ["면접", "취업", "시험", "과제", "아파", "감기", "약속", "여행", "좋아해", "싫어해"];
+  if (keywords.some(k => text.includes(k))) {
+    const d = new Date();
+    const label = `${d.getMonth() + 1}/${d.getDate()} 대화: ${text.slice(0, 32)}`;
+    if (!state.memories.includes(label)) {
+      state.memories.unshift(label);
+    }
+  }
+}
+
+function handlePhotoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const max = 800;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) {
+        if (w > h) { h = Math.round(h * max / w); w = max; }
+        else { w = Math.round(w * max / h); h = max; }
+      }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+
+      state.messages.push({
+        id: Date.now(),
+        sender: "me",
+        image: dataUrl,
+        time: formatTime(new Date()),
+        unread: true
+      });
+      saveState();
+      renderUI();
+      togglePlusTray(false);
+      scheduleNagumoReply("", true);
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = "";
+}
+
+function scheduleNagumoReply(userText, hasPhoto) {
+  const readDelay = 1500 + Math.floor(Math.random() * 2500);
+  setTimeout(() => {
+    state.messages.forEach(m => { if (m.sender === "me") m.unread = false; });
+    saveState();
+    renderUI();
+    document.getElementById("typingIndicator").textContent = "입력 중...";
+
+    setTimeout(() => {
+      document.getElementById("typingIndicator").textContent = "";
+      const replies = buildNagumoReplies(userText, hasPhoto);
+      replies.forEach((line, idx) => {
+        setTimeout(() => {
+          state.messages.push({
+            id: Date.now() + idx,
+            sender: "bot",
+            text: line,
+            time: formatTime(new Date()),
+            unread: false
+          });
+          saveState();
+          renderUI();
+        }, idx * 850);
+      });
+    }, 1400);
+  }, readDelay);
+}
+
+function buildNagumoReplies(text, hasPhoto) {
+  if (hasPhoto) {
+    return [
+      "오~ 사진 보내줬네?",
+      "선진이가 직접 찍어서 보내주니까 기분 엄청 좋다~",
+      "이런 거 볼 때마다 내 생각 해주는 거 맞지?"
+    ];
+  }
+  const now = new Date();
+  if (now.getMonth() === 6 && now.getDate() === 9 && (text.includes("생일") || text.includes("축하"))) {
+    return [
+      "헤에~ 선진이 기억하고 있었구나?",
+      "솔직히 좀 서운할 뻔했는데 선진이한테 축하받으니까 한 번에 다 풀렸어. 고마워~"
+    ];
+  }
+  if (text.includes("남사친") || text.includes("소개팅") || text.includes("번호") || text.includes("선배")) {
+    return [
+      "어라? 방금 살짝 신경 쓰이는 단어가 지나간 것 같은데~",
+      "선진아, 내 눈엔 너밖에 없는데 다른 사람 얘기 들으니까 은근 질투 나네?",
+      "나한테만 집중해 줘, 응?"
+    ];
+  }
+  if (text.includes("보고싶") || text.includes("보고 싶")) {
+    return [
+      "나도 선진이 엄청 보고 싶은데~",
+      "지금 당장 변장이라도 해서 달려갈까?"
+    ];
+  }
+  if (text.includes("면접") || text.includes("취업") || text.includes("시험")) {
+    return [
+      "우리 선진이 진짜 고생 많네~ 내가 잘 기억해둘게.",
+      "너무 긴장하지 마. 선진이는 원래 잘하니까 다 잘 풀릴 거야!"
+    ];
+  }
+  return [
+    "헤에~ 그랬구나?",
+    "선진이 얘기 듣는 게 제일 재밌어. 더 얘기해 줘~"
+  ];
+}
+
+// Native Android Bridge sync
+window.onNativeResume = function() {
+  if (window.AndroidBridge && window.AndroidBridge.consumePendingMessages) {
+    const raw = window.AndroidBridge.consumePendingMessages();
+    if (raw) {
+      raw.split("|||").forEach((msg, idx) => {
+        if (msg.trim()) {
+          state.messages.push({
+            id: Date.now() + idx,
+            sender: "bot",
+            text: msg.trim(),
+            time: formatTime(new Date()),
+            unread: false
+          });
+        }
+      });
+      saveState();
+      renderUI();
+    }
+  }
+};
+
+function triggerNativeTestAlarm() {
+  togglePlusTray(false);
+  if (window.AndroidBridge && window.AndroidBridge.scheduleTestNotification) {
+    window.AndroidBridge.scheduleTestNotification(5);
+    alert("5초 뒤 알림이 예약되었습니다! 지금 홈 버튼을 눌러 앱을 나가거나 화면을 잠가보세요.");
+  } else {
+    alert("안드로이드 APK 앱에서 실행 시 5초 뒤 상단 바 푸시 알림이 울립니다.");
+  }
+}
+
+function togglePlusTray(force) {
+  const tray = document.getElementById("plusTray");
+  tray.classList.toggle("open", force !== undefined ? force : !tray.classList.contains("open"));
+}
+
+function toggleDrawer(open) {
+  document.getElementById("drawerOverlay").classList.toggle("open", open);
+}
+
+function openProfile() { document.getElementById("profileModal").classList.add("open"); }
+function closeProfile() { document.getElementById("profileModal").classList.remove("open"); }
+function cycleStatus() {
+  state.statusIndex = (state.statusIndex + 1) % STATUS_LIST.length;
+  saveState(); renderUI();
+}
+
+function handleAvatarChange(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    state.avatar = ev.target.result;
+    saveState(); renderUI();
+  };
+  reader.readAsDataURL(file);
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `nagumo_backup_${new Date().toISOString().slice(0,10)}.nagumo`;
+  a.click();
+}
+
+function handleRestoreFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      state = { ...state, ...parsed };
+      saveState(); renderUI();
+      alert("백업 데이터가 복원되었습니다!");
+    } catch {
+      alert("올바른 백업 파일이 아닙니다.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+// PIN Lock
+let enteredPin = "";
+function setupPinLock() {
+  if (state.pin) {
+    state.pin = "";
+    saveState(); renderUI();
+    alert("앱 잠금이 해제되었습니다.");
+    return;
+  }
+  const p = prompt("설정할 4자리 숫자 암호를 입력하세요:");
+  if (p && /^\d{4}$/.test(p)) {
+    state.pin = p;
+    saveState(); renderUI();
+    alert("4자리 앱 잠금이 설정되었습니다.");
+  }
+}
+
+function initLockScreen() {
+  if (!state.pin) return;
+  document.getElementById("lockScreen").classList.add("open");
+  const kp = document.getElementById("keypad");
+  kp.innerHTML = "";
+  ["1","2","3","4","5","6","7","8","9","","0","←"].forEach(k => {
+    const b = document.createElement("button");
+    b.className = "key-btn";
+    b.textContent = k;
+    b.onclick = () => {
+      if (!k) return;
+      if (k === "←") enteredPin = enteredPin.slice(0, -1);
+      else if (enteredPin.length < 4) enteredPin += k;
+      document.querySelectorAll(".pin-dot").forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
+      if (enteredPin.length === 4) {
+        if (enteredPin === state.pin) {
+          document.getElementById("lockScreen").classList.remove("open");
+          enteredPin = "";
+        } else {
+          enteredPin = "";
+          document.querySelectorAll(".pin-dot").forEach(d => d.classList.remove("filled"));
+        }
+      }
+    };
+    kp.appendChild(b);
+  });
+}
+
+loadState();
+renderUI();
+initLockScreen();
+window.onNativeResume();
+</script>
+</body>
+</html>
