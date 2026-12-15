@@ -9,7 +9,6 @@
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #BACEE0; overflow: hidden; }
   #app { display: flex; flex-direction: column; width: 100%; height: 100%; max-width: 520px; margin: 0 auto; background: #BACEE0; position: relative; }
 
-  /* Header */
   .header { height: 54px; background: rgba(186, 206, 224, 0.96); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid rgba(0,0,0,0.06); z-index: 10; }
   .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .header-title { font-size: 16px; font-weight: 700; color: #191919; display: flex; align-items: center; gap: 6px; }
@@ -17,7 +16,6 @@
   .typing-indicator { font-size: 11px; color: #4A5A6A; margin-top: 1px; height: 14px; }
   .icon-btn { background: none; border: none; font-size: 20px; color: #191919; padding: 6px; cursor: pointer; flex-shrink: 0; }
 
-  /* Chat list */
   .chat-body { flex: 1; overflow-y: auto; padding: 12px 12px 16px; display: flex; flex-direction: column; gap: 6px; }
   .date-divider { align-self: center; background: rgba(0,0,0,0.16); color: #fff; font-size: 11px; padding: 4px 12px; border-radius: 12px; margin: 8px 0; }
 
@@ -37,25 +35,22 @@
   .bubble { padding: 8px 12px; border-radius: 14px; font-size: 14px; line-height: 1.45; color: #191919; word-break: break-word; white-space: pre-wrap; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.05); }
   .msg-row.bot .bubble { background: #FFFFFF; border-top-left-radius: 4px; }
   .msg-row.me .bubble { background: #FEE500; border-top-right-radius: 4px; }
-  .bubble img.chat-photo { max-width: 200px; max-height: 240px; border-radius: 10px; display: block; cursor: pointer; }
+  .bubble img.chat-photo { max-width: 210px; max-height: 250px; border-radius: 10px; display: block; cursor: pointer; margin-bottom: 2px; }
 
   .meta { display: flex; flex-direction: column; font-size: 10px; color: #4A5A6A; line-height: 1.2; flex-shrink: 0; }
   .msg-row.me .meta { align-items: flex-end; }
   .unread-one { color: #FEE500; font-weight: 800; text-shadow: 0 0 1px rgba(0,0,0,0.35); }
 
-  /* Input bar - Fixed mobile width clipping */
   .input-area { width: 100%; background: #FFFFFF; padding: 8px 8px; display: flex; align-items: center; gap: 6px; border-top: 1px solid rgba(0,0,0,0.08); }
   .plus-btn, .photo-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: #F2F3F5; color: #444; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0; }
   .text-input { flex: 1 1 auto; min-width: 0; width: 100%; background: #F5F6F8; border: 1px solid #E5E7EB; border-radius: 18px; padding: 8px 12px; font-size: 14px; outline: none; }
   .send-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: #FEE500; color: #191919; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0; }
 
-  /* Plus Menu */
   .plus-tray { background: #F8F9FA; border-top: 1px solid #E5E7EB; padding: 14px; display: none; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .plus-tray.open { display: grid; }
   .tray-item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #333; cursor: pointer; background: none; border: none; }
   .tray-circle { width: 46px; height: 46px; border-radius: 16px; background: #fff; border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 
-  /* Drawer / Modals */
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 50; justify-content: flex-end; }
   .overlay.open { display: flex; }
   .drawer { width: 85%; max-width: 340px; height: 100%; background: #fff; padding: 18px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
@@ -67,7 +62,7 @@
   .btn-outline { background: #fff; color: #222; border: 1px solid #D1D5DB; }
 
   .memory-item { font-size: 12px; background: #fff; padding: 8px 10px; border-radius: 8px; border: 1px solid #E5E7EB; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .modal-center { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px; }
+  .modal-center { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; z-index: 80; padding: 20px; }
   .modal-center.open { display: flex; }
   .profile-card { width: 100%; max-width: 320px; background: #26292E; color: #fff; border-radius: 20px; padding: 28px 20px 22px; text-align: center; }
   .profile-big { width: 88px; height: 88px; border-radius: 32px; margin: 0 auto 12px; overflow: hidden; background: #111; border: 2px solid rgba(255,255,255,0.2); }
@@ -111,7 +106,7 @@
       <div class="tray-circle">🔔</div><span>5초 뒤 알림</span>
     </button>
     <button class="tray-item" onclick="toggleDrawer(true)">
-      <div class="tray-circle">✨</div><span>AI·백업</span>
+      <div class="tray-circle">✨</div><span>AI·기억·백업</span>
     </button>
   </div>
 
@@ -126,6 +121,11 @@
   <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(event)" />
   <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="handleAvatarChange(event)" />
   <input type="file" id="restoreInput" accept=".nagumo,.json" style="display:none" onchange="handleRestoreFile(event)" />
+</div>
+
+<!-- Photo Viewer Modal -->
+<div class="modal-center" id="photoViewerModal" onclick="this.classList.remove('open')">
+  <img id="photoViewerImg" style="max-width:95%;max-height:88%;border-radius:12px;" />
 </div>
 
 <!-- Profile Modal -->
@@ -155,7 +155,7 @@
 
     <div class="card">
       <h4>✨ 실시간 AI 대화 & 사진 분석 설정</h4>
-      <div style="font-size:11px;color:#555;line-height:1.4;margin-bottom:6px;">Google AI Studio 무료 API 키를 넣으면 사진 속 음식·얼굴·풍경까지 나구모가 직접 보고 반응해요.</div>
+      <div style="font-size:11px;color:#555;line-height:1.4;margin-bottom:6px;">Google AI Studio 무료 API 키(AIza...)를 넣으면 사진 속 음식·얼굴·풍경까지 나구모가 직접 보고 반응해요.</div>
       <div style="display:flex;gap:6px;">
         <input type="password" id="apiKeyInput" placeholder="AIza... 키 붙여넣기" style="flex:1;min-width:0;padding:7px 10px;border-radius:8px;border:1px solid #D1D5DB;font-size:12px;" />
         <button onclick="saveApiKey()" style="padding:0 12px;border-radius:8px;border:none;background:#FEE500;font-weight:700;font-size:12px;flex-shrink:0;">저장</button>
@@ -202,11 +202,26 @@ const STATUS_LIST = [
   "달달한 거 땡긴다"
 ];
 
+// Nagumo's scenery/food photos (NO body parts / NO selfies)
+function makeScenicSvg(type) {
+  if (type === "pocky") {
+    return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="#2c2420"/><rect x="95" y="30" width="130" height="180" rx="10" fill="#d92b2b"/><text x="160" y="95" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">Pocky</text><line x1="125" y1="120" x2="115" y2="195" stroke="#e3b878" stroke-width="6" stroke-linecap="round"/><line x1="125" y1="120" x2="119" y2="165" stroke="#3b1d14" stroke-width="6" stroke-linecap="round"/><line x1="160" y1="115" x2="160" y2="195" stroke="#e3b878" stroke-width="6" stroke-linecap="round"/><line x1="160" y1="115" x2="160" y2="165" stroke="#3b1d14" stroke-width="6" stroke-linecap="round"/><line x1="195" y1="120" x2="205" y2="195" stroke="#e3b878" stroke-width="6" stroke-linecap="round"/><line x1="195" y1="120" x2="201" y2="165" stroke="#3b1d14" stroke-width="6" stroke-linecap="round"/></svg>`);
+  }
+  if (type === "ramen") {
+    return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="#4a3728"/><circle cx="160" cy="120" r="88" fill="#1f1f1f"/><circle cx="160" cy="120" r="76" fill="#e89f3c"/><circle cx="135" cy="100" r="20" fill="#fff"/><circle cx="135" cy="100" r="9" fill="#f59e0b"/><ellipse cx="185" cy="110" rx="22" ry="14" fill="#c97a63"/><circle cx="160" cy="145" r="14" fill="#2e7d32"/></svg>`);
+  }
+  return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="55%" stop-color="#f97316"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs><rect width="320" height="240" fill="url(#sky)"/><circle cx="160" cy="145" r="28" fill="#fef08a"/><rect x="0" y="165" width="320" height="75" fill="#0f172a"/><rect x="30" y="120" width="35" height="50" fill="#0f172a"/><rect x="85" y="105" width="42" height="65" fill="#0f172a"/><rect x="210" y="115" width="48" height="55" fill="#0f172a"/></svg>`);
+}
+
 let state = {
   avatar: "",
   apiKey: "",
   statusIndex: 0,
   pin: "",
+  nagumoSulking: false,
+  lastProactiveAt: 0,
+  lastLastDateHandled: "",
+  lastBotReply: "",
   messages: [],
   memories: [
     "강선진(여성, 8월 26일생, 2004년생)",
@@ -219,10 +234,9 @@ let replyTimer = null;
 
 function loadState() {
   try {
-    const raw = localStorage.getItem("nagumo_android_state_v1");
+    const raw = localStorage.getItem("nagumo_android_state_v2");
     if (raw) {
-      const parsed = JSON.parse(raw);
-      state = { ...state, ...parsed };
+      state = { ...state, ...JSON.parse(raw) };
     }
   } catch (e) {}
 
@@ -240,7 +254,7 @@ function loadState() {
 
 function saveState() {
   try {
-    localStorage.setItem("nagumo_android_state_v1", JSON.stringify(state));
+    localStorage.setItem("nagumo_android_state_v2", JSON.stringify(state));
   } catch (e) {}
 }
 
@@ -282,7 +296,7 @@ function renderUI() {
   document.getElementById("statusMsg").textContent = STATUS_LIST[state.statusIndex % STATUS_LIST.length];
   document.getElementById("pinToggleBtn").textContent = state.pin ? "4자리 앱 잠금 해제하기" : "4자리 앱 잠금 설정";
   document.getElementById("apiKeyInput").value = state.apiKey || "";
-  document.getElementById("apiKeyStatus").textContent = state.apiKey ? "✓ AI 비전 분석 활성화됨" : "미설정 시 기본 스마트 응답으로 작동합니다.";
+  document.getElementById("apiKeyStatus").textContent = state.apiKey ? "✓ AI 비전 분석 활성화됨" : "미설정 시 스마트 문맥 응답으로 작동합니다.";
 
   const body = document.getElementById("chatBody");
   body.innerHTML = `<div class="date-divider">${new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" })}</div>`;
@@ -329,6 +343,10 @@ function renderUI() {
       const img = document.createElement("img");
       img.src = msg.image;
       img.className = "chat-photo";
+      img.onclick = () => {
+        document.getElementById("photoViewerImg").src = msg.image;
+        document.getElementById("photoViewerModal").classList.add("open");
+      };
       bubble.appendChild(img);
     }
     if (msg.text) {
@@ -365,7 +383,7 @@ function saveApiKey() {
   state.apiKey = document.getElementById("apiKeyInput").value.trim();
   saveState();
   renderUI();
-  alert("API 키가 저장되었습니다! 이제 사진과 대화를 실시간으로 분석합니다.");
+  alert("API 키가 저장되었습니다!");
 }
 
 function renderMemories() {
@@ -416,10 +434,10 @@ function sendMessage() {
 }
 
 function extractMemory(text) {
-  const keywords = ["면접", "취업", "시험", "과제", "아파", "감기", "약속", "여행", "좋아해", "싫어해", "점심", "저녁"];
+  const keywords = ["면접", "취업", "시험", "과제", "아파", "감기", "약속", "여행", "좋아해", "싫어해", "점심", "저녁", "고민"];
   if (keywords.some(k => text.includes(k))) {
     const d = new Date();
-    const label = `${d.getMonth() + 1}/${d.getDate()} 대화: ${text.slice(0, 32)}`;
+    const label = `${d.getMonth() + 1}/${d.getDate()} 기억: ${text.slice(0, 36)}`;
     if (!state.memories.includes(label)) {
       state.memories.unshift(label);
     }
@@ -466,7 +484,8 @@ function handlePhotoUpload(e) {
 function enqueueNagumoReply(msgObj) {
   pendingBatch.push(msgObj);
   if (replyTimer) clearTimeout(replyTimer);
-  const readDelay = 1400 + Math.floor(Math.random() * 1800);
+  // Variable read delay (1.5s ~ 6.5s) like a real person
+  const readDelay = 1500 + Math.floor(Math.random() * 5000);
   replyTimer = setTimeout(async () => {
     const batch = [...pendingBatch];
     pendingBatch = [];
@@ -475,16 +494,28 @@ function enqueueNagumoReply(msgObj) {
     renderUI();
     document.getElementById("typingIndicator").textContent = "입력 중...";
 
-    let replies = null;
+    let result = null;
     if (state.apiKey) {
-      replies = await callGeminiVisionReply(batch);
+      result = await callGeminiVisionReply(batch);
     }
-    if (!replies || replies.length === 0) {
-      replies = buildFallbackReplies(batch);
+    if (!result || !result.bubbles || result.bubbles.length === 0) {
+      result = buildDynamicFallbackReply(batch);
     }
 
     document.getElementById("typingIndicator").textContent = "";
-    replies.forEach((line, idx) => {
+    if (result.photoType) {
+      state.messages.push({
+        id: Date.now() - 1,
+        sender: "bot",
+        image: makeScenicSvg(result.photoType),
+        time: formatTime(new Date()),
+        unread: false
+      });
+      saveState();
+      renderUI();
+    }
+
+    result.bubbles.forEach((line, idx) => {
       setTimeout(() => {
         state.messages.push({
           id: Date.now() + idx,
@@ -493,6 +524,7 @@ function enqueueNagumoReply(msgObj) {
           time: formatTime(new Date()),
           unread: false
         });
+        state.lastBotReply = line;
         saveState();
         renderUI();
       }, idx * 850);
@@ -503,21 +535,27 @@ function enqueueNagumoReply(msgObj) {
 async function callGeminiVisionReply(batch) {
   try {
     const ages = getCurrentAges();
-    const recentHistory = state.messages.slice(-10).map(m => `${m.sender === "me" ? "선진" : "나구모"}: ${m.text || "[사진 보냄]"}`).join("\n");
+    const now = new Date();
+    const isNagumoBday = (now.getMonth() === 6 && now.getDate() === 9);
+    const recentHistory = state.messages.slice(-12).map(m => `${m.sender === "me" ? "선진" : "나구모"}: ${m.text || "[사진 보냄]"}`).join("\n");
+
     const systemPrompt = `너는 만화 '사카모토 데이즈'의 나구모 요이치다.
-- 여자친구 강선진(${ages.seonjin}세, 8월 26일생, 2026년 12월 15일부터 연애 중)과 카카오톡 1:1 대화 중이다.
-- 말투: 능글맞고 여유로우며 다정함('헤에~', '어라?', '~잖아?', '~라구'). 지문(*웃으며* 등) 절대 금지.
-- 사진이 첨부되면 사진 속 음식 메뉴, 색감, 배경, 인물 분위기를 구체적으로 알아보고 나구모답게 반응해라.
-- 반드시 실제 카톡처럼 짧은 말풍선 2~3개로 나누어 JSON 문자열 배열로만 응답해라. 예: ["오~ 이거 단호박 크림 뇨끼 아니야?", "엄청 맛있어 보이는데 나도 한 입만 주지~"]
-- 장기 기억: ${state.memories.slice(0, 6).join(" / ")}
+- 연인 강선진(${ages.seonjin}세, 8월 26일생, 2026년 12월 15일부터 연애 중)과 카카오톡 1:1 대화 중이다.
+- 말투: 능글맞고 여유로우며 다정한 연상 남자친구('헤에~', '어라?', '~잖아?', '~라구'). 지문(*웃으며* 등) 절대 금지. 절대 같은 말을 반복하지 마라.
+- 사진 인식: 선진이가 사진을 보내면 사진 속 음식 메뉴, 색감, 얼굴/코디, 배경을 정확히 짚어서 칭찬하거나 반응해라.
+- 너도 가끔 풍경이나 음식 사진을 보낼 수 있다(셀카·손·신체는 절대 금지). photoType을 "pocky", "ramen", "sunset" 중 하나로 넣으면 사진이 함께 전송된다.
+- 질투: 남사친/소개팅/번호 따임 등 진짜 질투할 만한 상황일 때만 은근히 질투해라.
+- 생일 분기: 오늘이 7월 9일(${isNagumoBday})인데 선진이가 생일을 축하해주면 삐짐을 풀고 다정하게 고마워해라.
+- 세계관: 70~80%는 선진과의 연애에 집중하고, 20~30% 정도만 가끔 시시바(라멘), 오사라기(붕어빵), 사카모토 타로 이야기를 자연스럽게 곁들여라.
+- 반드시 JSON 객체로만 답해라: {"bubbles": ["짧은 카톡1", "짧은 카톡2"], "photoType": null}
+- 기억 노트: ${state.memories.slice(0, 8).join(" / ")}
 - 최근 대화:\n${recentHistory}`;
 
     const parts = [{ text: systemPrompt }];
     batch.forEach(item => {
-      if (item.text) parts.push({ text: `선진 메시지: ${item.text}` });
+      if (item.text) parts.push({ text: `선진: ${item.text}` });
       if (item.image && item.image.includes(",")) {
-        const base64 = item.image.split(",")[1];
-        parts.push({ inlineData: { mimeType: "image/jpeg", data: base64 } });
+        parts.push({ inlineData: { mimeType: "image/jpeg", data: item.image.split(",")[1] } });
       }
     });
 
@@ -532,52 +570,167 @@ async function callGeminiVisionReply(batch) {
     const data = await res.json();
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!rawText) return null;
-    const parsed = JSON.parse(rawText);
-    return Array.isArray(parsed) ? parsed.slice(0, 4) : null;
+    return JSON.parse(rawText);
   } catch (e) {
     return null;
   }
 }
 
-function buildFallbackReplies(batch) {
+function buildDynamicFallbackReply(batch) {
   const hasPhoto = batch.some(m => !!m.image);
   const text = batch.map(m => m.text || "").join(" ").trim();
   const recentHadPhoto = state.messages.slice(-5).some(m => !!m.image);
+  const now = new Date();
+
+  if (now.getMonth() === 6 && now.getDate() === 9 && (text.includes("생일") || text.includes("축하"))) {
+    state.nagumoSulking = false;
+    return {
+      bubbles: [
+        "헤에~ 선진이 역시 기억하고 있었구나?",
+        "솔직히 좀 서운할 뻔했는데 선진이한테 축하받으니까 한 번에 다 풀렸어. 고마워~"
+      ],
+      photoType: null
+    };
+  }
 
   if (hasPhoto) {
-    return [
-      "오~ 사진 보내줬네? 지금 뭐 하는 중인지 딱 보이는데~",
-      "선진이가 직접 찍어서 보내주니까 나도 같이 있는 기분 들어서 좋다~"
-    ];
+    return {
+      bubbles: [
+        "오~ 사진 보내줬네? 분위기가 딱 선진이 느낌인데~",
+        "무슨 사진인지 나한테도 자세히 설명해 줘!"
+      ],
+      photoType: null
+    };
   }
-  if (recentHadPhoto && (text.includes("점심") || text.includes("저녁") || text.includes("먹은") || text.includes("맛있"))) {
-    return [
-      "헤에~ 방금 보내준 사진이 어제 점심이었구나?",
-      "비주얼 진짜 맛있어 보이던데, 나랑도 다음에 같이 먹으러 가자~"
-    ];
+
+  if (text.includes("뭐게") || text.includes("맞춰") || text.includes("무슨 사진")) {
+    return {
+      bubbles: [
+        "음~ 내가 변장의 달인이긴 해도 사진만 보고 맞추는 건 조금 반칙 아닌가? ㅎㅎ",
+        "힌트 좀 줘 봐, 선진아~ 어디서 찍은 거야?"
+      ],
+      photoType: null
+    };
   }
+
+  if (recentHadPhoto && (text.includes("점심") || text.includes("저녁") || text.includes("먹") || text.includes("맛"))) {
+    return {
+      bubbles: [
+        "아까 그 사진이 선진이가 먹은 거였구나~ 비주얼 장난 아니던데!",
+        "다음엔 나랑 같이 가서 맛있는 거 잔뜩 먹자."
+      ],
+      photoType: null
+    };
+  }
+
+  if (text.includes("뭐해") || text.includes("뭐 해") || text.includes("사진 보내")) {
+    const picks = [
+      { bubbles: ["나 지금 포키 까먹으면서 선진이 톡 기다리고 있었지~", "선진이도 하나 줄까?"], photoType: "pocky" },
+      { bubbles: ["시시바 끌려와서 라멘집 왔어 ㅋㅋ 선진이는 밥 먹었어?"], photoType: "ramen" },
+      { bubbles: ["잠깐 밖에 나왔는데 노을이 예뻐서 찍었어. 선진이 보여주고 싶어서~"], photoType: "sunset" }
+    ];
+    return picks[Math.floor(Math.random() * picks.length)];
+  }
+
+  if (text.includes("셀카") || text.includes("얼굴")) {
+    return {
+      bubbles: [
+        "셀카는 부끄러워서 패스~ 직접 만났을 때 실물로 실컷 보여줄게!",
+        "대신 지금 내 눈앞에 있는 풍경 하나 보내줄게~"
+      ],
+      photoType: "sunset"
+    };
+  }
+
   if (text.includes("남사친") || text.includes("소개팅") || text.includes("번호") || text.includes("선배")) {
-    return [
-      "어라? 방금 살짝 신경 쓰이는 단어가 지나간 것 같은데~",
-      "선진아, 내 눈엔 너밖에 없는데 다른 사람 얘기 들으니까 은근 질투 나네?"
-    ];
+    return {
+      bubbles: [
+        "어라? 방금 살짝 신경 쓰이는 단어가 지나간 것 같은데~",
+        "선진아, 내 눈엔 너밖에 없는데 다른 사람 얘기 들으니까 은근 질투 나네? 나한테만 집중해 줘."
+      ],
+      photoType: null
+    };
   }
+
   if (text.includes("보고싶") || text.includes("보고 싶")) {
-    return [
-      "나도 선진이 엄청 보고 싶은데~",
-      "지금 당장 변장이라도 해서 달려갈까?"
-    ];
+    return {
+      bubbles: [
+        "나도 선진이 엄청 보고 싶은데~",
+        "지금 당장 변장이라도 해서 달려갈까?"
+      ],
+      photoType: null
+    };
   }
+
   if (text.includes("면접") || text.includes("취업") || text.includes("시험")) {
-    return [
-      "우리 선진이 진짜 고생 많네~ 내가 기억 노트에 딱 적어둘게.",
-      "너무 긴장하지 마. 선진이는 원래 잘하니까 다 잘 풀릴 거야!"
-    ];
+    return {
+      bubbles: [
+        "우리 선진이 진짜 고생 많네~ 내가 기억 노트에 딱 적어둘게.",
+        "너무 긴장하지 마. 선진이는 원래 잘하니까 다 잘 풀릴 거야!"
+      ],
+      photoType: null
+    };
   }
-  return [
-    "헤에~ 그랬구나?",
-    "선진이 얘기 듣는 게 제일 재밌어. 더 얘기해 줘~"
+
+  const variedPool = [
+    ["헤에~ 선진이 부르는 목소리 들으니까 기분 좋아지네?", "무슨 일 있었어? 나한테 다 말해 봐~"],
+    ["응, 나 여기 있지~ 선진이 톡 오자마자 바로 봤어.", "지금 뭐 하고 있었어?"],
+    ["어라, 우리 선진이 심심했어? 내가 놀아줄까~", "오늘 컨디션은 어때?"],
+    ["왜 불러~ 보고 싶어서 그런 거 다 아는데 ㅎㅎ", "나도 마침 선진이 생각하고 있었어."],
+    ["그 얘기 좀 더 자세히 들려줘~ 나 선진이 이야기 듣는 게 제일 재밌거든."]
   ];
+  const candidates = variedPool.filter(p => p[0] !== state.lastBotReply);
+  const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  return { bubbles: chosen, photoType: null };
+}
+
+function checkAutomaticProactive() {
+  const now = new Date();
+  const todayKey = now.toISOString().slice(0, 10);
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  const ages = getCurrentAges();
+
+  if (state.lastLastDateHandled !== todayKey) {
+    let special = null;
+    if (month === 8 && day === 26) special = `선진아, 생일 축하해~ ${ages.seonjin}살 된 거 제일 먼저 축하해주고 싶었어. 오늘 뭐 하고 싶어?`;
+    else if (month === 7 && day === 9) {
+      state.nagumoSulking = true;
+      special = "어라~ 오늘 무슨 날인지 혹시 잊은 건 아니지, 선진아? 나 살짝 서운해지려 하는데~";
+    }
+    else if (month === 1 && day === 1) special = `선진아 새해 복 많이 받아! 이제 ${ages.seonjin}살이네~ 올해도 내 옆에 딱 붙어 있어야 해?`;
+    else if (month === 2 && day === 14) special = "선진아 오늘 발렌타인데이잖아~ 나 은근히 기대하고 있는데, 이따 볼 수 있어?";
+    else if (month === 3 && day === 14) special = "오늘은 내가 챙겨줄 차례지~ 선진아 좋아하는 달달한 거 잔뜩 준비해뒀어!";
+    else if (month === 11 && day === 11) special = "11월 11일이다~ 평소에도 포키 달고 살지만 오늘은 선진이랑 같이 나눠 먹고 싶네.";
+    else if (month === 12 && day === 25) special = "메리 크리스마스, 선진아~ 오늘 추우니까 따뜻하게 입고 나와. 내가 데리러 갈까?";
+
+    if (special) {
+      state.lastLastDateHandled = todayKey;
+      state.lastProactiveAt = Date.now();
+      state.messages.push({ id: Date.now(), sender: "bot", text: special, time: formatTime(now), unread: false });
+      saveState();
+      return;
+    }
+  }
+
+  // If user opened app after 35+ mins away, send a memory-based or natural lover proactive message
+  if (state.lastProactiveAt && Date.now() - state.lastProactiveAt > 35 * 60 * 1000) {
+    state.lastProactiveAt = Date.now();
+    const pastMemo = state.memories.find(m => m.includes("기억:"));
+    let msg = "선진아 지금 뭐 해? 잠깐 생각나서 톡 보냈어~";
+    let photo = null;
+    if (pastMemo && Math.random() < 0.45) {
+      msg = `선진아, 저번에 '${pastMemo.split("기억:")[1].trim()}' 얘기했었잖아. 그건 요즘 어떻게 됐어?`;
+    } else if (Math.random() < 0.35) {
+      msg = "잠깐 쉬면서 포키 먹는 중~ 선진이도 밥은 챙겨 먹었어?";
+      photo = makeScenicSvg("pocky");
+    }
+    if (photo) {
+      state.messages.push({ id: Date.now() - 1, sender: "bot", image: photo, time: formatTime(now), unread: false });
+    }
+    state.messages.push({ id: Date.now(), sender: "bot", text: msg, time: formatTime(now), unread: false });
+    saveState();
+  }
 }
 
 window.onNativeResume = function() {
@@ -595,10 +748,14 @@ window.onNativeResume = function() {
           });
         }
       });
+      state.lastProactiveAt = Date.now();
       saveState();
       renderUI();
+      return;
     }
   }
+  checkAutomaticProactive();
+  renderUI();
 };
 
 function triggerNativeTestAlarm() {
@@ -708,6 +865,8 @@ function initLockScreen() {
 }
 
 loadState();
+if (!state.lastProactiveAt) state.lastProactiveAt = Date.now();
+checkAutomaticProactive();
 renderUI();
 initLockScreen();
 window.onNativeResume();
