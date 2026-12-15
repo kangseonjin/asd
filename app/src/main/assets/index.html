@@ -11,11 +11,11 @@
 
   /* Header */
   .header { height: 54px; background: rgba(186, 206, 224, 0.96); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border-bottom: 1px solid rgba(0,0,0,0.06); z-index: 10; }
-  .header-left { display: flex; align-items: center; gap: 10px; }
+  .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .header-title { font-size: 16px; font-weight: 700; color: #191919; display: flex; align-items: center; gap: 6px; }
   .dday-badge { font-size: 11px; font-weight: 600; color: #3B1E1E; background: rgba(254, 229, 0, 0.85); padding: 2px 7px; border-radius: 10px; }
   .typing-indicator { font-size: 11px; color: #4A5A6A; margin-top: 1px; height: 14px; }
-  .icon-btn { background: none; border: none; font-size: 20px; color: #191919; padding: 6px; cursor: pointer; }
+  .icon-btn { background: none; border: none; font-size: 20px; color: #191919; padding: 6px; cursor: pointer; flex-shrink: 0; }
 
   /* Chat list */
   .chat-body { flex: 1; overflow-y: auto; padding: 12px 12px 16px; display: flex; flex-direction: column; gap: 6px; }
@@ -43,11 +43,11 @@
   .msg-row.me .meta { align-items: flex-end; }
   .unread-one { color: #FEE500; font-weight: 800; text-shadow: 0 0 1px rgba(0,0,0,0.35); }
 
-  /* Input bar */
-  .input-area { background: #FFFFFF; padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(0,0,0,0.08); }
-  .plus-btn, .photo-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: #F2F3F5; color: #444; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-  .text-input { flex: 1; background: #F5F6F8; border: 1px solid #E5E7EB; border-radius: 18px; padding: 8px 14px; font-size: 14px; outline: none; max-height: 90px; }
-  .send-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: #FEE500; color: #191919; font-weight: 700; font-size: 14px; cursor: pointer; flex-shrink: 0; }
+  /* Input bar - Fixed mobile width clipping */
+  .input-area { width: 100%; background: #FFFFFF; padding: 8px 8px; display: flex; align-items: center; gap: 6px; border-top: 1px solid rgba(0,0,0,0.08); }
+  .plus-btn, .photo-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: #F2F3F5; color: #444; font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0; }
+  .text-input { flex: 1 1 auto; min-width: 0; width: 100%; background: #F5F6F8; border: 1px solid #E5E7EB; border-radius: 18px; padding: 8px 12px; font-size: 14px; outline: none; }
+  .send-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: #FEE500; color: #191919; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; padding: 0; }
 
   /* Plus Menu */
   .plus-tray { background: #F8F9FA; border-top: 1px solid #E5E7EB; padding: 14px; display: none; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -58,7 +58,7 @@
   /* Drawer / Modals */
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 50; justify-content: flex-end; }
   .overlay.open { display: flex; }
-  .drawer { width: 84%; max-width: 340px; height: 100%; background: #fff; padding: 18px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+  .drawer { width: 85%; max-width: 340px; height: 100%; background: #fff; padding: 18px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
   .card { background: #F8F9FA; border-radius: 12px; padding: 12px; border: 1px solid #ECEEF0; }
   .card h4 { margin: 0 0 8px; font-size: 13px; color: #191919; }
   .btn-full { width: 100%; padding: 10px; border-radius: 10px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 6px; }
@@ -111,7 +111,7 @@
       <div class="tray-circle">🔔</div><span>5초 뒤 알림</span>
     </button>
     <button class="tray-item" onclick="toggleDrawer(true)">
-      <div class="tray-circle">💾</div><span>백업·설정</span>
+      <div class="tray-circle">✨</div><span>AI·백업</span>
     </button>
   </div>
 
@@ -154,6 +154,16 @@
     </div>
 
     <div class="card">
+      <h4>✨ 실시간 AI 대화 & 사진 분석 설정</h4>
+      <div style="font-size:11px;color:#555;line-height:1.4;margin-bottom:6px;">Google AI Studio 무료 API 키를 넣으면 사진 속 음식·얼굴·풍경까지 나구모가 직접 보고 반응해요.</div>
+      <div style="display:flex;gap:6px;">
+        <input type="password" id="apiKeyInput" placeholder="AIza... 키 붙여넣기" style="flex:1;min-width:0;padding:7px 10px;border-radius:8px;border:1px solid #D1D5DB;font-size:12px;" />
+        <button onclick="saveApiKey()" style="padding:0 12px;border-radius:8px;border:none;background:#FEE500;font-weight:700;font-size:12px;flex-shrink:0;">저장</button>
+      </div>
+      <div id="apiKeyStatus" style="font-size:11px;color:#16A34A;margin-top:5px;"></div>
+    </div>
+
+    <div class="card">
       <h4>🔒 로컬 보안 및 기기 변경 백업</h4>
       <div style="font-size:11px;color:#555;line-height:1.4;">모든 대화와 사진은 선진님 휴대폰 내부에만 저장됩니다.</div>
       <button class="btn-full btn-dark" onclick="setupPinLock()" id="pinToggleBtn">4자리 앱 잠금 설정</button>
@@ -164,8 +174,8 @@
     <div class="card">
       <h4>🧠 나구모의 기억 노트</h4>
       <div style="display:flex;gap:6px;">
-        <input type="text" id="newMemoryInput" placeholder="예: 다음 주 면접 있음" style="flex:1;padding:7px 10px;border-radius:8px;border:1px solid #D1D5DB;font-size:12px;" />
-        <button onclick="addManualMemory()" style="padding:0 12px;border-radius:8px;border:none;background:#FEE500;font-weight:700;font-size:12px;">추가</button>
+        <input type="text" id="newMemoryInput" placeholder="예: 다음 주 면접 있음" style="flex:1;min-width:0;padding:7px 10px;border-radius:8px;border:1px solid #D1D5DB;font-size:12px;" />
+        <button onclick="addManualMemory()" style="padding:0 12px;border-radius:8px;border:none;background:#FEE500;font-weight:700;font-size:12px;flex-shrink:0;">추가</button>
       </div>
       <div id="memoryList"></div>
     </div>
@@ -194,6 +204,7 @@ const STATUS_LIST = [
 
 let state = {
   avatar: "",
+  apiKey: "",
   statusIndex: 0,
   pin: "",
   messages: [],
@@ -202,6 +213,9 @@ let state = {
     "2026년 12월 15일부터 연애 시작"
   ]
 };
+
+let pendingBatch = [];
+let replyTimer = null;
 
 function loadState() {
   try {
@@ -267,6 +281,8 @@ function renderUI() {
   document.getElementById("drawerProfileInfo").textContent = `강선진(${ages.seonjin}세, 8/26) · 나구모(${ages.nagumo}세, 7/9)`;
   document.getElementById("statusMsg").textContent = STATUS_LIST[state.statusIndex % STATUS_LIST.length];
   document.getElementById("pinToggleBtn").textContent = state.pin ? "4자리 앱 잠금 해제하기" : "4자리 앱 잠금 설정";
+  document.getElementById("apiKeyInput").value = state.apiKey || "";
+  document.getElementById("apiKeyStatus").textContent = state.apiKey ? "✓ AI 비전 분석 활성화됨" : "미설정 시 기본 스마트 응답으로 작동합니다.";
 
   const body = document.getElementById("chatBody");
   body.innerHTML = `<div class="date-divider">${new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" })}</div>`;
@@ -345,6 +361,13 @@ function renderUI() {
   renderMemories();
 }
 
+function saveApiKey() {
+  state.apiKey = document.getElementById("apiKeyInput").value.trim();
+  saveState();
+  renderUI();
+  alert("API 키가 저장되었습니다! 이제 사진과 대화를 실시간으로 분석합니다.");
+}
+
 function renderMemories() {
   const list = document.getElementById("memoryList");
   list.innerHTML = "";
@@ -379,20 +402,21 @@ function sendMessage() {
   input.value = "";
 
   extractMemory(text);
-  state.messages.push({
+  const msgObj = {
     id: Date.now(),
     sender: "me",
     text,
     time: formatTime(new Date()),
     unread: true
-  });
+  };
+  state.messages.push(msgObj);
   saveState();
   renderUI();
-  scheduleNagumoReply(text, false);
+  enqueueNagumoReply(msgObj);
 }
 
 function extractMemory(text) {
-  const keywords = ["면접", "취업", "시험", "과제", "아파", "감기", "약속", "여행", "좋아해", "싫어해"];
+  const keywords = ["면접", "취업", "시험", "과제", "아파", "감기", "약속", "여행", "좋아해", "싫어해", "점심", "저녁"];
   if (keywords.some(k => text.includes(k))) {
     const d = new Date();
     const label = `${d.getMonth() + 1}/${d.getDate()} 대화: ${text.slice(0, 32)}`;
@@ -420,17 +444,18 @@ function handlePhotoUpload(e) {
       canvas.getContext("2d").drawImage(img, 0, 0, w, h);
       const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
 
-      state.messages.push({
+      const msgObj = {
         id: Date.now(),
         sender: "me",
         image: dataUrl,
         time: formatTime(new Date()),
         unread: true
-      });
+      };
+      state.messages.push(msgObj);
       saveState();
       renderUI();
       togglePlusTray(false);
-      scheduleNagumoReply("", true);
+      enqueueNagumoReply(msgObj);
     };
     img.src = ev.target.result;
   };
@@ -438,54 +463,103 @@ function handlePhotoUpload(e) {
   e.target.value = "";
 }
 
-function scheduleNagumoReply(userText, hasPhoto) {
-  const readDelay = 1500 + Math.floor(Math.random() * 2500);
-  setTimeout(() => {
+function enqueueNagumoReply(msgObj) {
+  pendingBatch.push(msgObj);
+  if (replyTimer) clearTimeout(replyTimer);
+  const readDelay = 1400 + Math.floor(Math.random() * 1800);
+  replyTimer = setTimeout(async () => {
+    const batch = [...pendingBatch];
+    pendingBatch = [];
     state.messages.forEach(m => { if (m.sender === "me") m.unread = false; });
     saveState();
     renderUI();
     document.getElementById("typingIndicator").textContent = "입력 중...";
 
-    setTimeout(() => {
-      document.getElementById("typingIndicator").textContent = "";
-      const replies = buildNagumoReplies(userText, hasPhoto);
-      replies.forEach((line, idx) => {
-        setTimeout(() => {
-          state.messages.push({
-            id: Date.now() + idx,
-            sender: "bot",
-            text: line,
-            time: formatTime(new Date()),
-            unread: false
-          });
-          saveState();
-          renderUI();
-        }, idx * 850);
-      });
-    }, 1400);
+    let replies = null;
+    if (state.apiKey) {
+      replies = await callGeminiVisionReply(batch);
+    }
+    if (!replies || replies.length === 0) {
+      replies = buildFallbackReplies(batch);
+    }
+
+    document.getElementById("typingIndicator").textContent = "";
+    replies.forEach((line, idx) => {
+      setTimeout(() => {
+        state.messages.push({
+          id: Date.now() + idx,
+          sender: "bot",
+          text: line,
+          time: formatTime(new Date()),
+          unread: false
+        });
+        saveState();
+        renderUI();
+      }, idx * 850);
+    });
   }, readDelay);
 }
 
-function buildNagumoReplies(text, hasPhoto) {
+async function callGeminiVisionReply(batch) {
+  try {
+    const ages = getCurrentAges();
+    const recentHistory = state.messages.slice(-10).map(m => `${m.sender === "me" ? "선진" : "나구모"}: ${m.text || "[사진 보냄]"}`).join("\n");
+    const systemPrompt = `너는 만화 '사카모토 데이즈'의 나구모 요이치다.
+- 여자친구 강선진(${ages.seonjin}세, 8월 26일생, 2026년 12월 15일부터 연애 중)과 카카오톡 1:1 대화 중이다.
+- 말투: 능글맞고 여유로우며 다정함('헤에~', '어라?', '~잖아?', '~라구'). 지문(*웃으며* 등) 절대 금지.
+- 사진이 첨부되면 사진 속 음식 메뉴, 색감, 배경, 인물 분위기를 구체적으로 알아보고 나구모답게 반응해라.
+- 반드시 실제 카톡처럼 짧은 말풍선 2~3개로 나누어 JSON 문자열 배열로만 응답해라. 예: ["오~ 이거 단호박 크림 뇨끼 아니야?", "엄청 맛있어 보이는데 나도 한 입만 주지~"]
+- 장기 기억: ${state.memories.slice(0, 6).join(" / ")}
+- 최근 대화:\n${recentHistory}`;
+
+    const parts = [{ text: systemPrompt }];
+    batch.forEach(item => {
+      if (item.text) parts.push({ text: `선진 메시지: ${item.text}` });
+      if (item.image && item.image.includes(",")) {
+        const base64 = item.image.split(",")[1];
+        parts.push({ inlineData: { mimeType: "image/jpeg", data: base64 } });
+      }
+    });
+
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts }],
+        generationConfig: { responseMimeType: "application/json" }
+      })
+    });
+    const data = await res.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) return null;
+    const parsed = JSON.parse(rawText);
+    return Array.isArray(parsed) ? parsed.slice(0, 4) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function buildFallbackReplies(batch) {
+  const hasPhoto = batch.some(m => !!m.image);
+  const text = batch.map(m => m.text || "").join(" ").trim();
+  const recentHadPhoto = state.messages.slice(-5).some(m => !!m.image);
+
   if (hasPhoto) {
     return [
-      "오~ 사진 보내줬네?",
-      "선진이가 직접 찍어서 보내주니까 기분 엄청 좋다~",
-      "이런 거 볼 때마다 내 생각 해주는 거 맞지?"
+      "오~ 사진 보내줬네? 지금 뭐 하는 중인지 딱 보이는데~",
+      "선진이가 직접 찍어서 보내주니까 나도 같이 있는 기분 들어서 좋다~"
     ];
   }
-  const now = new Date();
-  if (now.getMonth() === 6 && now.getDate() === 9 && (text.includes("생일") || text.includes("축하"))) {
+  if (recentHadPhoto && (text.includes("점심") || text.includes("저녁") || text.includes("먹은") || text.includes("맛있"))) {
     return [
-      "헤에~ 선진이 기억하고 있었구나?",
-      "솔직히 좀 서운할 뻔했는데 선진이한테 축하받으니까 한 번에 다 풀렸어. 고마워~"
+      "헤에~ 방금 보내준 사진이 어제 점심이었구나?",
+      "비주얼 진짜 맛있어 보이던데, 나랑도 다음에 같이 먹으러 가자~"
     ];
   }
   if (text.includes("남사친") || text.includes("소개팅") || text.includes("번호") || text.includes("선배")) {
     return [
       "어라? 방금 살짝 신경 쓰이는 단어가 지나간 것 같은데~",
-      "선진아, 내 눈엔 너밖에 없는데 다른 사람 얘기 들으니까 은근 질투 나네?",
-      "나한테만 집중해 줘, 응?"
+      "선진아, 내 눈엔 너밖에 없는데 다른 사람 얘기 들으니까 은근 질투 나네?"
     ];
   }
   if (text.includes("보고싶") || text.includes("보고 싶")) {
@@ -496,7 +570,7 @@ function buildNagumoReplies(text, hasPhoto) {
   }
   if (text.includes("면접") || text.includes("취업") || text.includes("시험")) {
     return [
-      "우리 선진이 진짜 고생 많네~ 내가 잘 기억해둘게.",
+      "우리 선진이 진짜 고생 많네~ 내가 기억 노트에 딱 적어둘게.",
       "너무 긴장하지 마. 선진이는 원래 잘하니까 다 잘 풀릴 거야!"
     ];
   }
@@ -506,7 +580,6 @@ function buildNagumoReplies(text, hasPhoto) {
   ];
 }
 
-// Native Android Bridge sync
 window.onNativeResume = function() {
   if (window.AndroidBridge && window.AndroidBridge.consumePendingMessages) {
     const raw = window.AndroidBridge.consumePendingMessages();
@@ -532,7 +605,7 @@ function triggerNativeTestAlarm() {
   togglePlusTray(false);
   if (window.AndroidBridge && window.AndroidBridge.scheduleTestNotification) {
     window.AndroidBridge.scheduleTestNotification(5);
-    alert("5초 뒤 알림이 예약되었습니다! 지금 홈 버튼을 눌러 앱을 나가거나 화면을 잠가보세요.");
+    alert("5초 뒤 알림이 예약되었습니다! 홈 버튼을 눌러 앱을 나가거나 화면을 잠가보세요.");
   } else {
     alert("안드로이드 APK 앱에서 실행 시 5초 뒤 상단 바 푸시 알림이 울립니다.");
   }
@@ -590,7 +663,6 @@ function handleRestoreFile(e) {
   reader.readAsText(file);
 }
 
-// PIN Lock
 let enteredPin = "";
 function setupPinLock() {
   if (state.pin) {
